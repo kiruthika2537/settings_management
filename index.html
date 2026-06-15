@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings Management UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">Settings</div>
+      <nav class="nav-list" aria-label="Settings sections">
+        <button class="nav-item active" data-section="general">General</button>
+        <button class="nav-item" data-section="account">Account</button>
+        <button class="nav-item" data-section="appearance">Appearance</button>
+        <button class="nav-item" data-section="notifications">Notifications</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1>Manage Your Settings</h1>
+          <p>Update preferences, save changes, and keep your profile configured.</p>
+        </div>
+        <div class="header-actions">
+          <button id="saveButton" class="btn btn-primary">Save settings</button>
+          <button id="resetButton" class="btn btn-secondary">Reset defaults</button>
+        </div>
+      </header>
+
+      <section id="general" class="settings-panel active">
+        <h2>General settings</h2>
+        <form class="settings-form" id="generalForm">
+          <label>
+            Display name
+            <input type="text" name="displayName" placeholder="Your name" />
+          </label>
+          <label>
+            Email address
+            <input type="email" name="email" placeholder="you@example.com" />
+          </label>
+          <label>
+            Language
+            <select name="language">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+            </select>
+          </label>
+        </form>
+      </section>
+
+      <section id="account" class="settings-panel">
+        <h2>Account settings</h2>
+        <form class="settings-form" id="accountForm">
+          <label>
+            Username
+            <input type="text" name="username" placeholder="username123" />
+          </label>
+          <label>
+            Change password
+            <input type="password" name="password" placeholder="••••••••" />
+          </label>
+          <div class="field-help">Leave password empty to keep your current password.</div>
+          <label class="toggle-field">
+            <span>Enable two-factor authentication</span>
+            <input type="checkbox" name="twoFactor" />
+            <span class="toggle-switch"></span>
+          </label>
+        </form>
+      </section>
+
+      <section id="appearance" class="settings-panel">
+        <h2>Appearance</h2>
+        <form class="settings-form" id="appearanceForm">
+          <label class="toggle-field">
+            <span>Dark mode</span>
+            <input type="checkbox" name="darkMode" />
+            <span class="toggle-switch"></span>
+          </label>
+          <label>
+            Theme accent
+            <select name="accent">
+              <option value="blue">Blue</option>
+              <option value="green">Green</option>
+              <option value="purple">Purple</option>
+              <option value="orange">Orange</option>
+            </select>
+          </label>
+          <label>
+            Font size
+            <select name="fontSize">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+        </form>
+      </section>
+
+      <section id="notifications" class="settings-panel">
+        <h2>Notifications</h2>
+        <form class="settings-form" id="notificationsForm">
+          <label class="toggle-field">
+            <span>Email notifications</span>
+            <input type="checkbox" name="emailNotifications" />
+            <span class="toggle-switch"></span>
+          </label>
+          <label class="toggle-field">
+            <span>Push notifications</span>
+            <input type="checkbox" name="pushNotifications" />
+            <span class="toggle-switch"></span>
+          </label>
+          <label>
+            Notification frequency
+            <select name="notificationFrequency">
+              <option value="immediate">Immediate</option>
+              <option value="daily" selected>Daily</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </label>
+        </form>
+      </section>
+
+      <div id="statusMessage" class="status-message" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
